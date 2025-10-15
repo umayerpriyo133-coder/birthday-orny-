@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Orny — Happy Birthday</title>
+  <meta name="description" content="A vintage-cute birthday page for Orny from Umayer." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#FBF5EC; --paper:#F3E9DC; --muted:#8b6f5b; --accent:#c88b7b; --rose:#f2d1d1; --shadow:rgba(9,7,6,0.12);
+      --radius:16px;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--cream),#f8efe2);font-family:Montserrat,system-ui,-apple-system; color:var(--muted);
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><filter id="n"><feTurbulence baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.02"/></svg>');
+    }
+
+    .wrap{width:min(980px,96vw);background:linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,250,244,0.7));box-shadow:0 18px 40px var(--shadow);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 380px;}
+
+    /* Left content */
+    .left{padding:44px 46px 48px 46px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .badge{width:62px;height:62px;border-radius:12px;background:linear-gradient(135deg,var(--rose),#fff);box-shadow:0 8px 20px rgba(200,130,120,0.08);display:flex;align-items:center;justify-content:center;font-size:28px}
+    .brand h4{margin:0;font-family:'Playfair Display',serif;font-size:18px;color:var(--muted)}
+
+    h1{font-family:'Playfair Display',serif;font-size:44px;margin:12px 0 0 0;line-height:1.02;color:#4b362b}
+    .subtitle{margin-top:8px;font-size:15px;color:#6e5646}
+
+    .polaroid-row{display:flex;gap:14px;margin-top:22px}
+    .polaroid{width:120px;background:#fff;padding:12px;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,0.06);transform:rotate(-4deg);transition:transform .28s;}
+    .polaroid img{width:100%;height:98px;object-fit:cover;border-radius:8px}
+    .polaroid.small{width:84px;padding:8px}
+    .polaroid:hover{transform:translateY(-8px) rotate(0deg)}
+
+    .message{margin-top:20px;font-size:18px;line-height:1.5;color:#4b3a33;max-width:62ch}
+
+    .controls{display:flex;gap:12px;margin-top:18px}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(75,56,51,0.06);background:linear-gradient(180deg,#fff, #fff6f3);cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#dba79b);color:white;border:none;box-shadow:0 8px 26px rgba(200,120,100,0.12)}
+
+    /* right column: vintage card */
+    .right{padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background-image:linear-gradient(180deg,rgba(255,255,255,0.4),transparent);border-left:1px dashed rgba(120,90,70,0.06)}
+    .card-vintage{width:320px;background:linear-gradient(180deg,#fff8f3,#fffefc);border-radius:14px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,0.06);position:relative}
+    .frame{border-radius:8px;overflow:hidden;height:220px;background:#ebe0d5;display:flex;align-items:center;justify-content:center}
+    .frame img{width:100%;height:100%;object-fit:cover}
+
+    .caption{margin-top:12px;text-align:center}
+    .caption h3{margin:0;font-family:'Playfair Display',serif;color:#5b3f33}
+    .caption p{margin:6px 0 0 0;font-size:13px;color:#7a5f52}
+
+    /* decorative ribbons */
+    .ribbon{position:absolute;left:-38px;top:12px;transform:rotate(-12deg);background:linear-gradient(90deg,#f9e6e6,#fff1ea);padding:6px 18px;border-radius:6px;font-weight:700;color:#9a5d5d;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+
+    /* typewriter */
+    .typewriter{display:inline-block;border-right:2px solid rgba(75,56,51,0.6);padding-right:6px;animation:blink .9s steps(1) infinite}
+    @keyframes blink{50%{border-color:transparent}} 
+
+    /* film grain overlay for vintage feel */
+    .grain{pointer-events:none;position:absolute;inset:0;mix-blend-mode:overlay;opacity:0.06;background-image:radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);background-size:3px 3px}
+
+    /* responsive */
+    @media (max-width:880px){.wrap{grid-template-columns:1fr}.right{order:-1}.card-vintage{width:100%}}
+  </style>
+</head>
+<body>
+
+  <!--
+    Quick personalization: change CONFIG below (loverName, fromName, images, music).
+    Place your files in: images/ and music/ (see README in the canvas or chat for exact structure).
+  -->
+
+  <div class="wrap" role="main" aria-labelledby="title">
+    <div class="grain"></div>
+
+    <section class="left">
+      <div class="brand">
+        <div class="badge">💌</div>
+        <h4>For Orny — made with love</h4>
+      </div>
+
+      <h1 id="title">Happy Birthday, <span id="lover" style="color:var(--accent);font-family:'Playfair Display'">Orny</span></h1>
+      <div class="subtitle">A vintage-cute celebration from <strong id="fromName">Umayer</strong></div>
+
+      <div class="polaroid-row" aria-hidden>
+        <div class="polaroid"><img id="p0" src="IMG_20221212_145950_277.jpg" alt="Orny"></div>
+        <div class="polaroid small"><img id="p1" src="IMG_20240629_022659_315.jpg" alt="memory"></div>
+        <div class="polaroid small"><img id="p2" src="IMG_20240629_023544_081.jpg" alt="memory"></div>
+      </div>
+
+      <p class="message" id="msg">Hey Orny —<br>Today I wrapped this little corner of the web just for you. Vintage vibes, soft songs, and a thousand tiny memories. I hope it makes you smile. — <span id="fromInline">Umayer</span></p>
+
+      <div class="controls">
+        <button class="btn primary" id="surprise">Open Your Surprise</button>
+        <button class="btn" id="toggle-music">Play Music</button>
+        <button class="btn" id="download">Save as Image</button>
+      </div>
+
+      <div style="margin-top:14px;font-size:13px;color:#8a6f60">Tip: Replace files in <code>images/</code> and <code>music/</code> folders. See instructions below.</div>
+    </section>
+
+    <aside class="right">
+      <div class="card-vintage">
+        <div class="ribbon">For You</div>
+        <div class="frame" id="mainFrame"><img id="mainImg" src="IMG_20240629_023544_081.jpg" alt="Orny"></div>
+        <div class="caption">
+          <h3 id="captionTitle">To my favorite person</h3>
+          <p id="captionSub">Open the surprise to see a little note ✨</p>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+      <div style="font-size:13px;color:#7a5f52;text-align:center;max-width:320px">Vintage paper texture, soft parallax, and polaroid hover to bring warm memories to life.</div>
+    </aside>
+
+  </div>
+
+  <!-- audio (place perfect-ed-sheeran.mp3 inside /music) -->
+  <audio id="bg" loop preload="auto">
+    <source src="ed sheeran - perfect lyrics song edit #shorts.mp3" type="audio/mpeg">
+  </audio>
+
+  <template id="modalTemplate">
+    <div style="position:fixed;inset:0;background:rgba(9,6,4,0.42);display:flex;align-items:center;justify-content:center;padding:24px;z-index:60">
+      <div style="width:min(880px,96vw);background:#fff;border-radius:12px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.3)">
+        <h2 style="margin:0 0 6px 0;font-family:'Playfair Display'">A little note</h2>
+        <p id="noteText" style="color:#5f4034">Happy Birthday, Orny. Every moment with you is a memory I keep safe. — Umayer</p>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px"><button id="closeModal" style="padding:8px 12px;border-radius:8px">Close</button></div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    // ---------- CONFIG (quick edits) ----------
+    const CONFIG = {
+      loverName: 'Orny',
+      fromName: 'Umayer',
+      message: `Happy Birthday, Orny. Every moment with you is a memory I keep safe.`,
+      mainPhoto: 'IMG_20240629_023544_081.jpg',
+      gallery: ['IMG_20221212_145950_277.jpg','IMG_20240629_021716_862.jpg','IMG_20240629_022659_315.jpg'],
+      music: 'D:\html brthday\ed sheeran - perfect lyrics song edit #shorts.mp3'
+    };
+
+    // apply config
+    document.getElementById('lover').textContent = CONFIG.loverName;
+    document.getElementById('fromName').textContent = CONFIG.fromName;
+    document.getElementById('fromInline').textContent = CONFIG.fromName;
+    document.getElementById('msg').innerHTML = `Hey ${CONFIG.loverName} —<br>${CONFIG.message} — <strong>${CONFIG.fromName}</strong>`;
+    document.getElementById('mainImg').src = CONFIG.mainPhoto;
+    document.getElementById('p0').src = CONFIG.mainPhoto;
+    document.getElementById('p1').src = CONFIG.gallery[0];
+    document.getElementById('p2').src = CONFIG.gallery[1];
+    document.getElementById('bg').querySelector('source').src = CONFIG.music;
+
+    // simple polaroid tilt
+    document.querySelectorAll('.polaroid').forEach((el,i)=>el.style.transform = `rotate(${(i-1)*4 - 2}deg)`);
+
+    // modal surprise
+    document.getElementById('surprise').addEventListener('click',()=>{
+      const tpl = document.getElementById('modalTemplate').content.cloneNode(true);
+      tpl.getElementById('noteText').textContent = CONFIG.message + ' — ' + CONFIG.fromName;
+      const node = document.body.appendChild(tpl);
+      document.getElementById('closeModal').addEventListener('click', ()=>{node.remove();});
+      // gentle confetti (small)
+      spawnConfetti( window.innerWidth/2, 120 );
+    });
+
+    // music toggle
+    const music = document.getElementById('bg');
+    const tbtn = document.getElementById('toggle-music');
+    tbtn.addEventListener('click', ()=>{
+      if(music.paused){ music.play().catch(()=>{}); tbtn.textContent='Pause Music' } else { music.pause(); tbtn.textContent='Play Music' }
+    });
+
+    // simple confetti (reused small function)
+    function spawnConfetti(x,y){
+      const cvs = document.createElement('canvas');
+      cvs.style.position='fixed';cvs.style.left=0;cvs.style.top=0;cvs.style.width='100%';cvs.style.height='100%';cvs.style.pointerEvents='none';cvs.width = innerWidth; cvs.height = innerHeight; document.body.appendChild(cvs);
+      const ctx = cvs.getContext('2d'); let pieces=[]; const colors=['#c88b7b','#f2d1d1','#efe1b8','#d6c6b1'];
+      for(let i=0;i<30;i++){ pieces.push({x,y,vx:(Math.random()-0.5)*6,vy:(Math.random()*-6)-1,s:Math.random()*8+4,c:colors[Math.floor(Math.random()*colors.length)],r:Math.random()*360}); }
+      let raf=0;
+      function frame(){ ctx.clearRect(0,0,cvs.width,cvs.height); for(let i=pieces.length-1;i>=0;i--){const p=pieces[i]; p.vy+=0.16; p.x+=p.vx; p.y+=p.vy; p.r+=6; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r*Math.PI/180); ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s); ctx.restore(); if(p.y>cvs.height+40) pieces.splice(i,1);} if(pieces.length) raf=requestAnimationFrame(frame); else { cancelAnimationFrame(raf); cvs.remove(); }}
+      frame();
+    }
+
+    // lightweight download (uses foreignObject - may not perfect on all browsers)
+    document.getElementById('download').addEventListener('click', async ()=>{
+      const node = document.querySelector('.wrap'); const rect = node.getBoundingClientRect();
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${rect.width}' height='${rect.height}'><foreignObject width='100%' height='100%'>${new XMLSerializer().serializeToString(node)}</foreignObject></svg>`;
+      const blob = new Blob([svg],{type:'image/svg+xml;charset=utf-8'}); const url = URL.createObjectURL(blob); const img = new Image(); img.onload = ()=>{ const c = document.createElement('canvas'); c.width=rect.width*devicePixelRatio; c.height=rect.height*devicePixelRatio; const ctx = c.getContext('2d'); ctx.scale(devicePixelRatio,devicePixelRatio); ctx.drawImage(img,0,0); URL.revokeObjectURL(url); const a=document.createElement('a'); a.download='for-orny.png'; a.href=c.toDataURL('image/png'); a.click(); }; img.src = url;
+    });
+
+    // accessibility: close modals on escape
+    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'){ document.querySelectorAll('[style*="position:fixed"]').forEach(n=>n.remove()); } });
+  </script>
+</body>
+</html>
